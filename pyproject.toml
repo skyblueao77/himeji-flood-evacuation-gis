@@ -1,0 +1,46 @@
+[project]
+name = "himeji-flood-evacuation-gis"
+version = "0.1.0"
+description = "姫路市中心部・下流低平地を対象とした防災空間解析・避難アクセシビリティ評価パイプライン"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "geopandas>=1.0.1",
+    "shapely>=2.0.6",
+    "pyproj>=3.7.0",
+    "rasterio>=1.4.0",
+    "pystac-client>=0.8.5",
+    "osmnx>=2.0.0",
+    "networkx>=3.3",
+    "matplotlib>=3.9.2",
+    "pillow>=10.4.0",
+    "numpy>=1.26.4",
+    "pandas>=2.2.3",
+    "scikit-learn>=1.5.2",
+    "scipy>=1.14.1",
+    "requests>=2.32.3",
+    "torch>=2.4.0",
+    "transformers>=4.46.0",
+    "huggingface-hub>=0.26.0",
+    "ruff>=0.7.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/himeji_gis"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
